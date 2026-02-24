@@ -94,6 +94,10 @@ const newChatToggleButton = document.querySelector(
   ".new-chat-toggle",
 ) as HTMLButtonElement | null;
 
+const sendPromptButton = document.getElementById(
+  "send-prompt-btn",
+) as HTMLButtonElement | null;
+
 const loopToggleContainer = document.getElementById(
   "loop-mode-container",
 ) as HTMLDivElement | null;
@@ -265,6 +269,18 @@ if (openCopilotButton) {
   });
 }
 
+function sendPrompt() {
+  if (textArea) {
+    const promptText = textArea.value;
+    if (promptText.trim()) {
+      console.log("Sending prompt:", promptText);
+      ipcRenderer.send("send-prompt", promptText);
+      textArea.value = "";
+      updateCharCounter("");
+    }
+  }
+}
+
 // Function to update character and word counter
 function updateCharCounter(text: string): void {
   const charCounterElement = document.getElementById("char-counter");
@@ -286,13 +302,7 @@ if (textArea) {
     if (event.ctrlKey) {
       if (event.key === "Enter") {
         event.preventDefault();
-        const promptText = textArea.value;
-        if (promptText.trim()) {
-          console.log("Ctrl + Enter pressed, sending prompt:", promptText);
-          ipcRenderer.send("send-prompt", promptText);
-          textArea.value = "";
-          updateCharCounter("");
-        }
+        sendPrompt();
       }
     }
   });
@@ -323,6 +333,14 @@ if (newChatToggleButton) {
     console.log("New chat toggle button clicked");
     event.stopPropagation();
     ipcRenderer.send("new-chat");
+  });
+}
+
+if (sendPromptButton) {
+  sendPromptButton.addEventListener("click", (event: MouseEvent) => {
+    console.log("Send prompt button clicked");
+    event.stopPropagation();
+    sendPrompt();
   });
 }
 
