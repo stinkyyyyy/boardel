@@ -22,11 +22,22 @@
           id="prompt-input"
           placeholder="Type your prompt here... (Ctrl + Enter to send)"
           spellcheck="false"
+          aria-label="Prompt message"
         ></textarea>
         <div id="char-counter">0 chars / 0 words</div>
       </div>
 
       <div class="controls-column">
+        <div class="tooltip-container">
+          <button
+            id="send-prompt-btn"
+            class="icon-btn"
+            aria-label="Send Prompt"
+          >
+            🚀
+          </button>
+          <span class="tooltip" role="tooltip">Send Prompt (Ctrl + Enter)</span>
+        </div>
         <div class="tooltip-container">
           <button class="new-chat-toggle icon-btn" aria-label="New Chat">
             ➕
@@ -109,7 +120,7 @@
             >
           </div>
         </div>
-        <div class="loop-mode" id="loop-mode-container" style="display: none;">
+        <div class="loop-mode" id="loop-mode-container" style="display: none">
           <div class="tooltip-container">
             <button
               id="loop-toggle"
