@@ -90,6 +90,10 @@ const themeToggleButton = document.querySelector(
   ".theme-toggle",
 ) as HTMLButtonElement | null;
 
+const sendPromptButton = document.getElementById(
+  "send-prompt-btn",
+) as HTMLButtonElement | null;
+
 const newChatToggleButton = document.querySelector(
   ".new-chat-toggle",
 ) as HTMLButtonElement | null;
@@ -314,6 +318,19 @@ if (textArea) {
           reader.readAsDataURL(file);
         }
       }
+    }
+  });
+}
+
+if (sendPromptButton && textArea) {
+  sendPromptButton.addEventListener("click", (event: MouseEvent) => {
+    event.preventDefault();
+    const promptText = textArea.value;
+    if (promptText.trim()) {
+      console.log("Send button clicked, sending prompt:", promptText);
+      ipcRenderer.send("send-prompt", promptText);
+      textArea.value = "";
+      updateCharCounter("");
     }
   });
 }
