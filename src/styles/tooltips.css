@@ -43,6 +43,8 @@
 }
 
 .tooltip-container:hover .tooltip,
+.tooltip-container:focus-within .tooltip,
+.tooltip-container button:focus-visible + .tooltip,
 .tooltip-container button:hover + .tooltip {
   visibility: visible !important;
   opacity: 1 !important;
