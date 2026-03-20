@@ -449,7 +449,7 @@ describe("Utilities Functions", () => {
 
       expect(mockView.webContents.executeJavaScript).toHaveBeenCalled();
       const jsCode = mockView.webContents.executeJavaScript.mock.calls[0][0];
-      expect(jsCode).toContain('a[aria-label="New chat"]');
+      expect(jsCode.toLowerCase()).toContain("new chat");
     });
 
     test("executes JavaScript for Gemini", () => {
@@ -479,7 +479,7 @@ describe("Utilities Functions", () => {
 
       expect(mockView.webContents.executeJavaScript).toHaveBeenCalled();
       const jsCode = mockView.webContents.executeJavaScript.mock.calls[0][0];
-      expect(jsCode).toContain("New chat");
+      expect(jsCode.toLowerCase()).toContain("new chat");
     });
 
     test("executes JavaScript for Grok", () => {

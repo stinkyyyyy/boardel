@@ -85,6 +85,7 @@ body.dark-mode #no-chats-header {
 }
 
 /* Dark Mode Overrides */
+body.dark-mode #prompt-area,
 #prompt-area.dark-mode {
   background: var(--glass-bg-dark);
   color: var(--text-dark);
@@ -128,11 +129,13 @@ body.dark-mode #no-chats-header {
   box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.15);
 }
 
+body.dark-mode #prompt-area #prompt-input,
 #prompt-area.dark-mode #prompt-input {
   background-color: var(--input-bg-dark);
   color: var(--text-dark);
 }
 
+body.dark-mode #prompt-area #prompt-input:focus,
 #prompt-area.dark-mode #prompt-input:focus {
   background-color: rgba(0, 0, 0, 0.5);
   border-color: var(--accent);
@@ -143,6 +146,7 @@ body.dark-mode #no-chats-header {
   color: rgba(0, 0, 0, 0.5);
 }
 
+body.dark-mode #prompt-area #prompt-input::placeholder,
 #prompt-area.dark-mode #prompt-input::placeholder {
   color: rgba(255, 255, 255, 0.4);
 }
@@ -162,6 +166,7 @@ body.dark-mode #no-chats-header {
   border-radius: 4px;
 }
 
+body.dark-mode #prompt-area #char-counter,
 #prompt-area.dark-mode #char-counter {
   background: rgba(255, 255, 255, 0.1);
 }
@@ -199,19 +204,34 @@ body.dark-mode #no-chats-header {
   color: var(--accent);
 }
 
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+  background: rgba(255, 255, 255, 0.9);
+}
+
 .icon-btn:active {
   transform: scale(0.95);
 }
 
+body.dark-mode #prompt-area .icon-btn,
 #prompt-area.dark-mode .icon-btn {
   background: var(--btn-bg-dark);
   border-color: rgba(255, 255, 255, 0.05);
   color: var(--text-dark);
 }
 
+body.dark-mode #prompt-area .icon-btn:hover,
 #prompt-area.dark-mode .icon-btn:hover {
   background: rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode #prompt-area .icon-btn:focus-visible,
+#prompt-area.dark-mode .icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 /* Right Column Buttons (Dropdowns) */
@@ -249,20 +269,37 @@ body.dark-mode #no-chats-header {
   border-color: var(--accent);
 }
 
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.9);
+}
+
 .glass-btn:active {
   transform: scale(0.98);
 }
 
+body.dark-mode #prompt-area .glass-btn,
 #prompt-area.dark-mode .glass-btn {
   background: var(--btn-bg-dark);
   border-color: rgba(255, 255, 255, 0.05);
   color: var(--text-dark);
 }
 
+body.dark-mode #prompt-area .glass-btn:hover,
 #prompt-area.dark-mode .glass-btn:hover {
   background: rgba(255, 255, 255, 0.15);
   border-color: var(--accent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode #prompt-area .glass-btn:focus-visible,
+#prompt-area.dark-mode .glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 /* Dropdown */
@@ -333,15 +370,19 @@ body.dark-mode #no-chats-header {
   box-shadow: inset 2px 0 0 0 var(--accent);
 }
 
+body.dark-mode #prompt-area .dropdown-content,
 #prompt-area.dark-mode .dropdown-content {
   background: rgba(35, 35, 35, 0.95);
   border-color: rgba(255, 255, 255, 0.1);
 }
 
+body.dark-mode #prompt-area .dropdown-item,
 #prompt-area.dark-mode .dropdown-item {
   color: var(--text-dark);
 }
 
+body.dark-mode #prompt-area .dropdown-item:hover,
+body.dark-mode #prompt-area .dropdown-item:focus-visible,
 #prompt-area.dark-mode .dropdown-item:hover,
 #prompt-area.dark-mode .dropdown-item:focus-visible {
   background-color: rgba(255, 255, 255, 0.1);
