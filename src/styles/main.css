@@ -203,6 +203,12 @@ body.dark-mode #no-chats-header {
   transform: scale(0.95);
 }
 
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.4);
+  border-color: var(--accent);
+}
+
 #prompt-area.dark-mode .icon-btn {
   background: var(--btn-bg-dark);
   border-color: rgba(255, 255, 255, 0.05);
@@ -212,6 +218,10 @@ body.dark-mode #no-chats-header {
 #prompt-area.dark-mode .icon-btn:hover {
   background: rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#prompt-area.dark-mode .icon-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.6);
 }
 
 /* Right Column Buttons (Dropdowns) */
@@ -253,6 +263,12 @@ body.dark-mode #no-chats-header {
   transform: scale(0.98);
 }
 
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.4);
+  border-color: var(--accent);
+}
+
 #prompt-area.dark-mode .glass-btn {
   background: var(--btn-bg-dark);
   border-color: rgba(255, 255, 255, 0.05);
@@ -263,6 +279,10 @@ body.dark-mode #no-chats-header {
   background: rgba(255, 255, 255, 0.15);
   border-color: var(--accent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#prompt-area.dark-mode .glass-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.6);
 }
 
 /* Dropdown */
