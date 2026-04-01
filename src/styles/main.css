@@ -265,6 +265,12 @@ body.dark-mode #no-chats-header {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
+.icon-btn:focus-visible,
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
 /* Dropdown */
 .dropdown {
   position: relative;
