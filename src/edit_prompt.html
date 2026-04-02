@@ -165,6 +165,11 @@
         transform: scale(0.98); /* Slightly shrink on click */
       }
 
+      button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px #0078d7; /* Match main accent color */
+      }
+
       button:disabled {
         background-color: #add8e6; /* Light blue when disabled */
         color: #ffffff; /* Ensure text is readable */
