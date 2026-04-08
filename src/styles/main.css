@@ -214,6 +214,11 @@ body.dark-mode #no-chats-header {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
 /* Right Column Buttons (Dropdowns) */
 .button-group {
   display: flex;
@@ -263,6 +268,16 @@ body.dark-mode #no-chats-header {
   background: rgba(255, 255, 255, 0.15);
   border-color: var(--accent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.glass-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.25);
+}
+
+#prompt-area.dark-mode .glass-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.5);
 }
 
 /* Dropdown */
