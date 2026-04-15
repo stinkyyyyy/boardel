@@ -371,3 +371,19 @@ body.dark-mode #no-chats-header {
   width: 100%;
   position: relative;
 }
+
+/* Keyboard Accessibility - Focus Indicators */
+.icon-btn:focus-visible,
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--glass-bg-light),
+    0 0 0 4px var(--accent) !important;
+}
+
+#prompt-area.dark-mode .icon-btn:focus-visible,
+#prompt-area.dark-mode .glass-btn:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--glass-bg-dark),
+    0 0 0 4px var(--accent) !important;
+}
