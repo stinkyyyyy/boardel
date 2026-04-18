@@ -371,3 +371,11 @@ body.dark-mode #no-chats-header {
   width: 100%;
   position: relative;
 }
+
+/* Focus visible styles for keyboard navigation */
+.icon-btn:focus-visible,
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent);
+  border-color: var(--accent);
+}
