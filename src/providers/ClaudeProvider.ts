@@ -79,9 +79,9 @@ export class ClaudeProvider implements AIProvider {
         const elements = document.querySelectorAll('a, button, div[role="button"]');
         for (const el of elements) {
           if (el.offsetParent === null) continue;
-          const label = (el.getAttribute('aria-label') || '').toLowerCase();
-          const text = (el.textContent || '').toLowerCase();
-          if (label.includes('new') || text.trim().includes('new chat')) {
+          const label = (el.getAttribute('aria-label') || '');
+          const text = (el.textContent || '');
+          if (label.toLowerCase().includes('new') || text.toLowerCase().trim().includes('new chat')) {
             el.click();
             return true;
           }
