@@ -371,3 +371,14 @@ body.dark-mode #no-chats-header {
   width: 100%;
   position: relative;
 }
+
+.icon-btn:focus-visible,
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+#prompt-area.dark-mode .icon-btn:focus-visible,
+#prompt-area.dark-mode .glass-btn:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent);
+}
