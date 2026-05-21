@@ -199,6 +199,11 @@ body.dark-mode #no-chats-header {
   color: var(--accent);
 }
 
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
 .icon-btn:active {
   transform: scale(0.95);
 }
@@ -247,6 +252,12 @@ body.dark-mode #no-chats-header {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   border-color: var(--accent);
+}
+
+.glass-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .glass-btn:active {
