@@ -371,3 +371,10 @@ body.dark-mode #no-chats-header {
   width: 100%;
   position: relative;
 }
+
+/* Accessibility: Keyboard focus indicators */
+.icon-btn:focus-visible,
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
+}
