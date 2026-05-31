@@ -371,3 +371,27 @@ body.dark-mode #no-chats-header {
   width: 100%;
   position: relative;
 }
+
+/* Send Button */
+#send-prompt-btn {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  z-index: 2;
+}
+
+/* Adjust char counter to make room for send button */
+#char-counter {
+  right: 48px; /* Move left to make space for send button */
+}
+
+/* Focus visible styles for interactive elements using color-mix for squircle/glassmorphism support */
+.icon-btn:focus-visible,
+.glass-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  border-color: var(--accent);
+}

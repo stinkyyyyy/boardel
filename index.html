@@ -20,9 +20,13 @@
       <div class="input-container">
         <textarea
           id="prompt-input"
+          aria-label="Prompt input"
           placeholder="Type your prompt here... (Ctrl + Enter to send)"
           spellcheck="false"
         ></textarea>
+        <button id="send-prompt-btn" class="icon-btn" aria-label="Send prompt">
+          ➤
+        </button>
         <div id="char-counter">0 chars / 0 words</div>
       </div>
 
