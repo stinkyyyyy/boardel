@@ -61,6 +61,9 @@ export function closeGeminiMessage(message: string): void {
 const textArea = document.getElementById(
   "prompt-input",
 ) as HTMLTextAreaElement | null;
+const sendPromptBtn = document.getElementById(
+  "send-prompt-btn",
+) as HTMLButtonElement | null;
 const openClaudeButton = document.getElementById(
   "showClaude",
 ) as HTMLButtonElement | null;
@@ -275,6 +278,17 @@ function updateCharCounter(text: string): void {
   }
 }
 
+function sendCurrentPrompt(): void {
+  if (!textArea) return;
+  const promptText = textArea.value;
+  if (promptText.trim()) {
+    console.log("Sending prompt:", promptText);
+    ipcRenderer.send("send-prompt", promptText);
+    textArea.value = "";
+    updateCharCounter("");
+  }
+}
+
 if (textArea) {
   textArea.addEventListener("input", (event: Event) => {
     const value = (event.target as HTMLTextAreaElement).value;
@@ -286,13 +300,8 @@ if (textArea) {
     if (event.ctrlKey) {
       if (event.key === "Enter") {
         event.preventDefault();
-        const promptText = textArea.value;
-        if (promptText.trim()) {
-          console.log("Ctrl + Enter pressed, sending prompt:", promptText);
-          ipcRenderer.send("send-prompt", promptText);
-          textArea.value = "";
-          updateCharCounter("");
-        }
+        console.log("Ctrl + Enter pressed");
+        sendCurrentPrompt();
       }
     }
   });
@@ -315,6 +324,13 @@ if (textArea) {
         }
       }
     }
+  });
+}
+
+if (sendPromptBtn) {
+  sendPromptBtn.addEventListener("click", () => {
+    console.log("Send prompt button clicked");
+    sendCurrentPrompt();
   });
 }
 
