@@ -111,3 +111,14 @@ body.dark-mode .tooltip {
 body.dark-mode .tooltip::after {
   border-color: #444 transparent transparent transparent;
 }
+
+/* Keyboard accessibility for tooltips */
+.tooltip-container:focus-within .tooltip {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.tooltip-container button:focus-visible + .tooltip {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
