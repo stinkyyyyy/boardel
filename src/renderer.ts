@@ -282,20 +282,35 @@ if (textArea) {
     updateCharCounter(value);
   });
 
+  const sendPrompt = () => {
+    const promptText = textArea.value;
+    if (promptText.trim()) {
+      console.log("Sending prompt:", promptText);
+      ipcRenderer.send("send-prompt", promptText);
+      textArea.value = "";
+      updateCharCounter("");
+    }
+  };
+
   textArea.addEventListener("keydown", (event: KeyboardEvent) => {
     if (event.ctrlKey) {
       if (event.key === "Enter") {
         event.preventDefault();
-        const promptText = textArea.value;
-        if (promptText.trim()) {
-          console.log("Ctrl + Enter pressed, sending prompt:", promptText);
-          ipcRenderer.send("send-prompt", promptText);
-          textArea.value = "";
-          updateCharCounter("");
-        }
+        console.log("Ctrl + Enter pressed");
+        sendPrompt();
       }
     }
   });
+
+  const sendPromptButton = document.querySelector(
+    ".send-prompt-btn",
+  ) as HTMLButtonElement | null;
+  if (sendPromptButton) {
+    sendPromptButton.addEventListener("click", () => {
+      console.log("Send button clicked");
+      sendPrompt();
+    });
+  }
 
   textArea.addEventListener("paste", (event: ClipboardEvent) => {
     const items = event.clipboardData?.items;
