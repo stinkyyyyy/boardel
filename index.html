@@ -20,6 +20,7 @@
       <div class="input-container">
         <textarea
           id="prompt-input"
+          aria-label="Prompt input"
           placeholder="Type your prompt here... (Ctrl + Enter to send)"
           spellcheck="false"
         ></textarea>
@@ -43,6 +44,12 @@
             🌙
           </button>
           <span class="tooltip" role="tooltip">Toggle light/dark theme</span>
+        </div>
+        <div class="tooltip-container">
+          <button class="send-prompt icon-btn" aria-label="Send prompt">
+            🚀
+          </button>
+          <span class="tooltip" role="tooltip">Send prompt (Ctrl + Enter)</span>
         </div>
       </div>
 
@@ -109,7 +116,7 @@
             >
           </div>
         </div>
-        <div class="loop-mode" id="loop-mode-container" style="display: none;">
+        <div class="loop-mode" id="loop-mode-container" style="display: none">
           <div class="tooltip-container">
             <button
               id="loop-toggle"

@@ -94,6 +94,10 @@ const newChatToggleButton = document.querySelector(
   ".new-chat-toggle",
 ) as HTMLButtonElement | null;
 
+const sendPromptButton = document.querySelector(
+  ".send-prompt",
+) as HTMLButtonElement | null;
+
 const loopToggleContainer = document.getElementById(
   "loop-mode-container",
 ) as HTMLDivElement | null;
@@ -296,6 +300,18 @@ if (textArea) {
       }
     }
   });
+
+  if (sendPromptButton) {
+    sendPromptButton.addEventListener("click", () => {
+      const promptText = textArea.value;
+      if (promptText.trim()) {
+        console.log("Send button clicked, sending prompt:", promptText);
+        ipcRenderer.send("send-prompt", promptText);
+        textArea.value = "";
+        updateCharCounter("");
+      }
+    });
+  }
 
   textArea.addEventListener("paste", (event: ClipboardEvent) => {
     const items = event.clipboardData?.items;
