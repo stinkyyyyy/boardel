@@ -115,11 +115,13 @@ function buildPromptTable(prompts: Record<string, string>) {
     deleteButton.textContent = "🗑️";
     deleteButton.className = "delete-button";
     deleteButton.title = "Delete";
+    deleteButton.setAttribute("aria-label", "Delete prompt");
 
     const editButton = document.createElement("button");
     editButton.textContent = "✏️";
     editButton.className = "edit-button";
     editButton.title = "Edit";
+    editButton.setAttribute("aria-label", "Edit prompt");
 
     row_action_div.appendChild(deleteButton);
     row_action_div.appendChild(editButton);
