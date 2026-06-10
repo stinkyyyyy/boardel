@@ -81,7 +81,7 @@ export class ClaudeProvider implements AIProvider {
           if (el.offsetParent === null) continue;
           const label = (el.getAttribute('aria-label') || '').toLowerCase();
           const text = (el.textContent || '').toLowerCase();
-          if (label.includes('new') || text.trim().includes('new chat')) {
+        if (label.includes('new') || text.trim().includes('New chat') || text.trim().includes('new chat')) {
             el.click();
             return true;
           }
