@@ -4,3 +4,6 @@
 ## 2024-06-05 - Hidden Keyboard Shortcuts Need Visible Controls
 **Learning:** Hidden keyboard shortcuts (like Ctrl+Enter for sending prompts) are not discoverable and lack accessibility for users relying on pointer devices or visual cues.
 **Action:** Always provide a corresponding visible, interactive UI control (e.g., a "Send" button) for any hidden keyboard shortcuts to ensure full accessibility and discoverability.
+## 2026-02-12 - Disabled States Provide Clear Feedback
+**Learning:** Disabling interactive action buttons (like 'Send') when their required input is empty provides clear visual feedback to users, preventing confusion and unhandled edge cases where users attempt to submit empty values.
+**Action:** Always functionally and visually disable action buttons that depend on required user input until that input is provided.
