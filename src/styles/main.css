@@ -378,3 +378,25 @@ body.dark-mode #no-chats-header {
   outline: none;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent);
 }
+
+/* Disabled states for buttons */
+.icon-btn:disabled,
+.glass-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon-btn:disabled:hover,
+.glass-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--btn-bg-light);
+  color: var(--text-light);
+}
+
+#prompt-area.dark-mode .icon-btn:disabled:hover,
+#prompt-area.dark-mode .glass-btn:disabled:hover {
+  background: var(--btn-bg-dark);
+  color: var(--text-dark);
+  box-shadow: none;
+}
