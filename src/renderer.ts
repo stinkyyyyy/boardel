@@ -180,6 +180,21 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   // Load saved theme preference
+  // Initialize send button state
+  const sendPromptButton = document.querySelector(
+    ".send-prompt",
+  ) as HTMLButtonElement | null;
+  const promptInput = document.getElementById(
+    "prompt-input",
+  ) as HTMLTextAreaElement | null;
+  if (sendPromptButton && promptInput) {
+    if (promptInput.value.trim() === "") {
+      sendPromptButton.setAttribute("disabled", "true");
+    } else {
+      sendPromptButton.removeAttribute("disabled");
+    }
+  }
+
   const savedTheme = localStorage.getItem("theme");
   const promptArea = document.getElementById("prompt-area");
   if (savedTheme === "dark" && promptArea) {
@@ -276,6 +291,17 @@ function updateCharCounter(text: string): void {
     const charCount = text.length;
     const wordCount = countWords(text);
     charCounterElement.textContent = `${charCount} chars / ${wordCount} words`;
+  }
+
+  const sendPromptButton = document.querySelector(
+    ".send-prompt",
+  ) as HTMLButtonElement | null;
+  if (sendPromptButton) {
+    if (text.trim() === "") {
+      sendPromptButton.setAttribute("disabled", "true");
+    } else {
+      sendPromptButton.removeAttribute("disabled");
+    }
   }
 }
 
