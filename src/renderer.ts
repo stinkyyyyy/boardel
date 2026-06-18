@@ -271,6 +271,13 @@ if (openCopilotButton) {
 
 // Function to update character and word counter
 function updateCharCounter(text: string): void {
+  if (sendPromptButton) {
+    if (text.trim() === "") {
+      sendPromptButton.disabled = true;
+    } else {
+      sendPromptButton.disabled = false;
+    }
+  }
   const charCounterElement = document.getElementById("char-counter");
   if (charCounterElement) {
     const charCount = text.length;
@@ -280,6 +287,8 @@ function updateCharCounter(text: string): void {
 }
 
 if (textArea) {
+  // Initialize button state
+  updateCharCounter(textArea.value);
   textArea.addEventListener("input", (event: Event) => {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
