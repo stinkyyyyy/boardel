@@ -378,3 +378,16 @@ body.dark-mode #no-chats-header {
   outline: none;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent);
 }
+
+/* Disabled states for buttons */
+.icon-btn:disabled,
+.glass-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  /* pointer-events: none; Removed to allow cursor: not-allowed to show */
+}
+
+#prompt-area.dark-mode .icon-btn:disabled,
+#prompt-area.dark-mode .glass-btn:disabled {
+  opacity: 0.5;
+}
