@@ -126,6 +126,10 @@ async function updateLoopButtonVisibility() {
 
 // Check if views are currently open and set initial button text
 window.addEventListener("DOMContentLoaded", async () => {
+  const textAreaEl = document.getElementById("prompt-input") as HTMLTextAreaElement | null;
+  const initialText = textAreaEl ? textAreaEl.value : "";
+  updateSendButtonState(initialText);
+
   const ipc = window.electron.ipcRenderer;
   const openViews = await ipc.invoke("get-open-views");
 
@@ -270,6 +274,20 @@ if (openCopilotButton) {
 }
 
 // Function to update character and word counter
+
+function updateSendButtonState(text: string): void {
+  const sendButton = document.querySelector(
+    ".send-prompt",
+  ) as HTMLButtonElement | null;
+  if (sendButton) {
+    if (text.trim().length === 0) {
+      sendButton.disabled = true;
+    } else {
+      sendButton.disabled = false;
+    }
+  }
+}
+
 function updateCharCounter(text: string): void {
   const charCounterElement = document.getElementById("char-counter");
   if (charCounterElement) {
@@ -284,6 +302,7 @@ if (textArea) {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
     updateCharCounter(value);
+    updateSendButtonState(value);
   });
 
   textArea.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -296,6 +315,7 @@ if (textArea) {
           ipcRenderer.send("send-prompt", promptText);
           textArea.value = "";
           updateCharCounter("");
+          updateSendButtonState("");
         }
       }
     }
@@ -309,6 +329,7 @@ if (textArea) {
         ipcRenderer.send("send-prompt", promptText);
         textArea.value = "";
         updateCharCounter("");
+        updateSendButtonState("");
       }
     });
   }
@@ -397,6 +418,7 @@ ipcRenderer.on("inject-prompt", (_: any, selectedPrompt: string) => {
       promptInput.dispatchEvent(inputEvent);
 
       updateCharCounter(cleanPrompt);
+      updateSendButtonState(cleanPrompt);
 
       console.log("Prompt injected successfully");
     } else {
@@ -430,3 +452,9 @@ ipcRenderer.on("loop-stopped", () => {
     loopToggleButton.textContent = "Start Loop";
   }
 });
+
+// Run immediately on script evaluation
+const _textAreaEl = document.getElementById("prompt-input") as HTMLTextAreaElement | null;
+if (_textAreaEl) {
+  updateSendButtonState(_textAreaEl.value);
+}
