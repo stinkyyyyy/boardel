@@ -378,3 +378,29 @@ body.dark-mode #no-chats-header {
   outline: none;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent);
 }
+
+/* Disabled button styling */
+.icon-btn:disabled,
+.glass-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: auto; /* keep pointer events to show cursor */
+}
+
+.icon-btn:disabled:hover,
+.glass-btn:disabled:hover,
+.icon-btn:disabled:active,
+.glass-btn:disabled:active {
+  background: var(--btn-bg-light);
+  transform: none;
+  box-shadow: none;
+  color: var(--text-light);
+}
+
+body.dark-mode #prompt-area .icon-btn:disabled:hover,
+body.dark-mode #prompt-area .glass-btn:disabled:hover,
+body.dark-mode #prompt-area .icon-btn:disabled:active,
+body.dark-mode #prompt-area .glass-btn:disabled:active {
+  background: var(--btn-bg-dark);
+  color: var(--text-dark);
+}
