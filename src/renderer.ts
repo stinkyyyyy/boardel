@@ -270,6 +270,13 @@ if (openCopilotButton) {
 }
 
 // Function to update character and word counter
+function updateSendButtonState(text: string): void {
+  if (sendPromptButton) {
+    const isEmpty = text.trim().length === 0;
+    (sendPromptButton as HTMLButtonElement).disabled = isEmpty;
+  }
+}
+
 function updateCharCounter(text: string): void {
   const charCounterElement = document.getElementById("char-counter");
   if (charCounterElement) {
@@ -284,6 +291,7 @@ if (textArea) {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
     updateCharCounter(value);
+    updateSendButtonState(value);
   });
 
   textArea.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -296,6 +304,7 @@ if (textArea) {
           ipcRenderer.send("send-prompt", promptText);
           textArea.value = "";
           updateCharCounter("");
+          updateSendButtonState("");
         }
       }
     }
@@ -309,6 +318,7 @@ if (textArea) {
         ipcRenderer.send("send-prompt", promptText);
         textArea.value = "";
         updateCharCounter("");
+        updateSendButtonState("");
       }
     });
   }
@@ -430,3 +440,8 @@ ipcRenderer.on("loop-stopped", () => {
     loopToggleButton.textContent = "Start Loop";
   }
 });
+
+// Initial state check for send button
+if (textArea) {
+  updateSendButtonState(textArea.value);
+}
