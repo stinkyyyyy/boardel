@@ -284,7 +284,15 @@ if (textArea) {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
     updateCharCounter(value);
+    if (sendPromptButton) {
+      (sendPromptButton as HTMLButtonElement).disabled = value.trim() === "";
+    }
   });
+
+  if (sendPromptButton) {
+    (sendPromptButton as HTMLButtonElement).disabled =
+      textArea.value.trim() === "";
+  }
 
   textArea.addEventListener("keydown", (event: KeyboardEvent) => {
     if (event.ctrlKey) {
@@ -296,6 +304,9 @@ if (textArea) {
           ipcRenderer.send("send-prompt", promptText);
           textArea.value = "";
           updateCharCounter("");
+          if (sendPromptButton) {
+            (sendPromptButton as HTMLButtonElement).disabled = true;
+          }
         }
       }
     }
@@ -309,6 +320,9 @@ if (textArea) {
         ipcRenderer.send("send-prompt", promptText);
         textArea.value = "";
         updateCharCounter("");
+        if (sendPromptButton) {
+          (sendPromptButton as HTMLButtonElement).disabled = true;
+        }
       }
     });
   }
@@ -397,6 +411,10 @@ ipcRenderer.on("inject-prompt", (_: any, selectedPrompt: string) => {
       promptInput.dispatchEvent(inputEvent);
 
       updateCharCounter(cleanPrompt);
+      if (sendPromptButton) {
+        (sendPromptButton as HTMLButtonElement).disabled =
+          cleanPrompt.trim() === "";
+      }
 
       console.log("Prompt injected successfully");
     } else {
