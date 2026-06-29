@@ -269,6 +269,12 @@ if (openCopilotButton) {
   });
 }
 
+function updateSendButtonState(text: string): void {
+  if (sendPromptButton) {
+    sendPromptButton.disabled = text.trim() === "";
+  }
+}
+
 // Function to update character and word counter
 function updateCharCounter(text: string): void {
   const charCounterElement = document.getElementById("char-counter");
@@ -280,10 +286,12 @@ function updateCharCounter(text: string): void {
 }
 
 if (textArea) {
+  updateSendButtonState(textArea.value);
   textArea.addEventListener("input", (event: Event) => {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
     updateCharCounter(value);
+    updateSendButtonState(value);
   });
 
   textArea.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -296,6 +304,7 @@ if (textArea) {
           ipcRenderer.send("send-prompt", promptText);
           textArea.value = "";
           updateCharCounter("");
+          updateSendButtonState("");
         }
       }
     }
@@ -309,6 +318,7 @@ if (textArea) {
         ipcRenderer.send("send-prompt", promptText);
         textArea.value = "";
         updateCharCounter("");
+        updateSendButtonState("");
       }
     });
   }
@@ -397,6 +407,7 @@ ipcRenderer.on("inject-prompt", (_: any, selectedPrompt: string) => {
       promptInput.dispatchEvent(inputEvent);
 
       updateCharCounter(cleanPrompt);
+      updateSendButtonState(cleanPrompt);
 
       console.log("Prompt injected successfully");
     } else {
