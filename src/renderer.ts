@@ -269,6 +269,12 @@ if (openCopilotButton) {
   });
 }
 
+function updateSendButtonState(text: string): void {
+  if (sendPromptButton) {
+    sendPromptButton.disabled = text.trim() === "";
+  }
+}
+
 // Function to update character and word counter
 function updateCharCounter(text: string): void {
   const charCounterElement = document.getElementById("char-counter");
@@ -277,9 +283,12 @@ function updateCharCounter(text: string): void {
     const wordCount = countWords(text);
     charCounterElement.textContent = `${charCount} chars / ${wordCount} words`;
   }
+  updateSendButtonState(text);
 }
 
 if (textArea) {
+  // Initialize button state
+  updateSendButtonState(textArea.value);
   textArea.addEventListener("input", (event: Event) => {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
