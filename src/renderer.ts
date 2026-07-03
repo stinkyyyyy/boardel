@@ -284,6 +284,9 @@ if (textArea) {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
     updateCharCounter(value);
+    if (sendPromptButton) {
+      sendPromptButton.disabled = value.trim().length === 0;
+    }
   });
 
   textArea.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -296,6 +299,9 @@ if (textArea) {
           ipcRenderer.send("send-prompt", promptText);
           textArea.value = "";
           updateCharCounter("");
+          if (sendPromptButton) {
+            sendPromptButton.disabled = true;
+          }
         }
       }
     }
@@ -309,6 +315,9 @@ if (textArea) {
         ipcRenderer.send("send-prompt", promptText);
         textArea.value = "";
         updateCharCounter("");
+        if (sendPromptButton) {
+          sendPromptButton.disabled = true;
+        }
       }
     });
   }
