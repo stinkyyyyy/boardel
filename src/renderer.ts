@@ -126,6 +126,10 @@ async function updateLoopButtonVisibility() {
 
 // Check if views are currently open and set initial button text
 window.addEventListener("DOMContentLoaded", async () => {
+  if (textArea) {
+    updateSendButtonState(textArea.value);
+  }
+
   const ipc = window.electron.ipcRenderer;
   const openViews = await ipc.invoke("get-open-views");
 
@@ -279,11 +283,18 @@ function updateCharCounter(text: string): void {
   }
 }
 
+function updateSendButtonState(text: string): void {
+  if (sendPromptButton) {
+    (sendPromptButton as HTMLButtonElement).disabled = text.trim() === "";
+  }
+}
+
 if (textArea) {
   textArea.addEventListener("input", (event: Event) => {
     const value = (event.target as HTMLTextAreaElement).value;
     logToWebPage(value);
     updateCharCounter(value);
+    updateSendButtonState(value);
   });
 
   textArea.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -296,6 +307,7 @@ if (textArea) {
           ipcRenderer.send("send-prompt", promptText);
           textArea.value = "";
           updateCharCounter("");
+          updateSendButtonState("");
         }
       }
     }
@@ -309,6 +321,7 @@ if (textArea) {
         ipcRenderer.send("send-prompt", promptText);
         textArea.value = "";
         updateCharCounter("");
+        updateSendButtonState("");
       }
     });
   }
