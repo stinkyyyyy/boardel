@@ -260,12 +260,16 @@
         top: 50%;
         right: 8px;
         transform: translateY(-50%);
-        display: none; /* Hidden by default */
+        opacity: 0;
+        pointer-events: none;
         gap: 5px; /* Add spacing between buttons */
       }
 
-      .prompt-table tr:hover .row-actions {
-        display: flex; /* Show the buttons when the row is hovered */
+      .prompt-table tr:hover .row-actions,
+      .prompt-table tr:focus-within .row-actions {
+        opacity: 1;
+        pointer-events: auto;
+        display: flex;
       }
 
       .edit-button,
